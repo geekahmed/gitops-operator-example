@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gitops-operator
+  namespace: gitops-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gitops-operator
+  template:
+    metadata:
+      labels:
+        app: gitops-operator
+    spec:
+      serviceAccountName: gitops-operator
+      containers:
+      - name: gitops-operator
+        image: gitops-operator:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: REPO_URL
+          value: "https://github.com/YOUR_USERNAME/YOUR_REPO.git"
+        - name: SYNC_INTERVAL
+          value: "60"
+        - name: NAMESPACE
+          value: "default"
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+
